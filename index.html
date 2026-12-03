@@ -58,12 +58,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Murecho:wght@600;700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
 <script>
 (() => {
-  const to = { "#team": "about.html", "#company": "about.html#company", "#business": "business.html", "#strength": "business.html#strength", "#recruit": "recruit.html", "#app": "app.html", "#faq": "recruit.html#faq", "#contact": "contact.html" }[location.hash];
+  const to = { "#team": "recruit.html#team", "#concept": "company.html#concept", "#company": "company.html", "#business": "business.html", "#strength": "business.html#strength", "#recruit": "recruit.html", "#app": "app.html", "#faq": "recruit.html#faq", "#contact": "contact.html" }[location.hash];
   if (to) location.replace(to);
 })();
 </script>
@@ -87,11 +87,11 @@
     </a>
     <button class="menu-btn" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
     <nav class="nav" id="nav">
-      <a href="about.html">私たちについて</a>
-      <a href="business.html">事業内容</a>
       <a href="recruit.html">採用情報</a>
+      <a href="training.html">研修制度</a>
       <a href="app.html">アプリ</a>
-      <a href="about.html#company">会社概要</a>
+      <a href="business.html">事業内容</a>
+      <a href="company.html">会社概要</a>
       <a class="cta" href="contact.html">お問い合わせ</a>
     </nav>
   </div>
@@ -141,6 +141,29 @@
     <div class="fact rv"><b>週末だけでもOK</b><span>未経験から始められる</span></div>
   </div>
 
+  <section id="doors" class="violet">
+    <div class="wrap">
+      <div class="sec-hd rv">
+        <p class="en">Welcome</p>
+        <h2>あなたに合わせて、ご案内します。</h2>
+      </div>
+      <div class="doors">
+        <a class="door rv" href="recruit.html">
+          <span class="door-en">FOR STAFF</span>
+          <h3>働きたい方へ</h3>
+          <p>未経験から始められて、週末だけでもOK。先輩と<span class="nw">1対1</span>の研修で、学びながら稼げます。</p>
+          <span class="door-go">採用情報を見る</span>
+        </a>
+        <a class="door biz rv" href="business.html" style="--d:.1s">
+          <span class="door-en">FOR BUSINESS</span>
+          <h3>企業の方へ</h3>
+          <p>関東・東北の店舗・量販店・イベントへ、育てたスタッフを。短い期間や少ない人数からご相談いただけます。</p>
+          <span class="door-go">事業内容を見る</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section id="concept" class="concept">
     <div class="wrap">
       <div class="sec-hd rv">
@@ -148,26 +171,19 @@
         <h2>育てる。送り出す。振り返る。<br>そして、広げる。</h2>
         <p>Themis（テーミス）は、人を育てることから始まる会社です。スタッフが育てば、お店の売上が上がる。売上が上がれば、新しい仕事がまた増える。実績とフィードバックで、この循環を回していきます。</p>
       </div>
-      <ol class="cycle">
-        <li class="rv" style="--d:0s"><em>01</em><b>育てる</b><span>先輩と<span class="nw">1対1</span>の研修で、現場の力を付ける</span></li>
-        <li class="rv" style="--d:.15s"><em>02</em><b>送り出す</b><span>関東・東北の店舗やイベントで活躍する</span></li>
-        <li class="rv" style="--d:.3s"><em>03</em><b>振り返る</b><span>実績をもとに話し合い、次の目標を決める</span></li>
-        <li class="rv" style="--d:.45s"><em>04</em><b>広げる</b><span>案件を広げ、リーダーや独立も応援する</span></li>
-      </ol>
+      <div class="rv"><a class="btn ghost" href="company.html#concept">会社のことを見る</a></div>
     </div>
   </section>
 
-  <section id="menu" class="violet">
+  <section id="pickup" class="violet">
     <div class="wrap">
       <div class="sec-hd rv">
-        <p class="en">Menu</p>
-        <h2>Themisを、もっと知る。</h2>
+        <p class="en">Pickup</p>
+        <h2>働く人を、支える仕組み。</h2>
       </div>
-      <div class="grid g4">
-        <a class="card go rv" href="about.html" style="--d:0s"><span class="go-en" aria-hidden="true">About</span><h3>私たちについて</h3><p>みんなで会社を作る、Themisの考え方と会社概要。</p><span class="go-arrow" aria-hidden="true">MORE</span></a>
-        <a class="card go rv" href="business.html" style="--d:.1s"><span class="go-en" aria-hidden="true">Business</span><h3>事業内容</h3><p>携帯販売の営業代行と、Themisが選ばれる理由。</p><span class="go-arrow" aria-hidden="true">MORE</span></a>
-        <a class="card go rv" href="recruit.html" style="--d:.2s"><span class="go-en" aria-hidden="true">Recruit</span><h3>採用情報</h3><p>働き方と報酬の例、上を目指せるステップ。</p><span class="go-arrow" aria-hidden="true">MORE</span></a>
-        <a class="card go rv" href="app.html" style="--d:.3s"><span class="go-en" aria-hidden="true">App</span><h3>アプリ</h3><p>打刻から請求書まで、スマホひとつで。</p><span class="go-arrow" aria-hidden="true">MORE</span></a>
+      <div class="grid g2">
+        <a class="card go rv" href="training.html"><span class="go-en" aria-hidden="true">Training</span><h3>研修制度</h3><p>先輩と<span class="nw">1対1</span>のオンライン研修。受けるたびに、ポイントが入ります。</p><span class="go-arrow" aria-hidden="true">MORE</span></a>
+        <a class="card go rv" href="app.html" style="--d:.1s"><span class="go-en" aria-hidden="true">App</span><h3>スタッフ専用アプリ</h3><p>打刻やシフト希望から請求書まで、スマホひとつで。</p><span class="go-arrow" aria-hidden="true">MORE</span></a>
       </div>
     </div>
   </section>
@@ -205,12 +221,12 @@
   <div class="wrap">
     <img src="img/logo-w.svg" alt="株式会社Themis" loading="lazy" decoding="async">
     <nav>
-      <a href="./">トップ</a><a href="about.html">私たちについて</a><a href="business.html">事業内容</a><a href="recruit.html">採用情報</a><a href="app.html">アプリ</a><a href="about.html#company">会社概要</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a>
+      <a href="./">トップ</a><a href="recruit.html">採用情報</a><a href="training.html">研修制度</a><a href="app.html">アプリ</a><a href="business.html">事業内容</a><a href="company.html">会社概要</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a>
     </nav>
     <span>© 2026 株式会社Themis</span>
   </div>
 </footer>
 
-<script src="js/site.js?v=1"></script>
+<script src="js/site.js?v=2"></script>
 </body>
 </html>

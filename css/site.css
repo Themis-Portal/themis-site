@@ -511,7 +511,7 @@ p, .cycle span, .feat span, .flow span, .ladder span, .checks li, .news li span 
 .intro::after { content: ""; position: absolute; left: 0; right: 0; height: 120px; top: -120px; background: linear-gradient(transparent, rgba(155,107,255,.18), transparent); animation: scan .65s linear .1s 2; }
 .intro-logo { position: relative; width: min(240px, 56vw); aspect-ratio: 318.92 / 259.49; animation: introLogo 1.6s steps(1) both, crtOff .3s cubic-bezier(.6,0,.4,1) 1.45s forwards; }
 .intro-ln { position: absolute; left: 50%; top: 50%; width: min(300px, 70vw); height: 2px; margin: -1px 0 0 calc(min(300px, 70vw) / -2); background: linear-gradient(90deg, transparent, #fff 30%, #fff 70%, transparent); box-shadow: 0 0 10px 2px rgba(255,61,143,.8); opacity: 0; transform: scaleX(0); animation: introLn .4s cubic-bezier(.6,0,.4,1) 1.5s forwards; }
-.intro-logo span { position: absolute; inset: 0; -webkit-mask: url(img/logo-w.svg) 0 0 / 100% 100% no-repeat; mask: url(img/logo-w.svg) 0 0 / 100% 100% no-repeat; }
+.intro-logo span { position: absolute; inset: 0; -webkit-mask: url(../img/logo-w.svg) 0 0 / 100% 100% no-repeat; mask: url(../img/logo-w.svg) 0 0 / 100% 100% no-repeat; }
 .intro-logo .w { background: #f4f2fa; }
 .intro-logo .r { background: #ff3d8f; mix-blend-mode: screen; animation: splitR 1.6s steps(1) both; }
 .intro-logo .c { background: #47e6ff; mix-blend-mode: screen; animation: splitC 1.6s steps(1) both; }

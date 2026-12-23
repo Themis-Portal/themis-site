@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Murecho:wght@600;700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=4">
 </head>
 <body>
 <header class="hd">
@@ -52,17 +52,17 @@
       <div class="sec-hd rv">
         <p class="en">Contact</p>
         <h1>お問い合わせ・応募</h1>
-        <p>働きたい方も、案件・協業をご相談の企業様も、こちらからお送りください。担当者からご連絡します。</p>
+        <p>応募も、案件・協業のご相談も、こちらからお送りください。質問だけでも大丈夫です。</p>
       </div>
     </div>
   </section>
 
   <section id="contact" class="contact-sec">
-    <div class="wrap">
+    <div class="wrap contact-duo">
       <form class="form rv" id="form" novalidate>
         <fieldset class="kinds">
-          <legend data-en="CATEGORY">ご用件</legend>
-          <label><input type="radio" name="kind" value="働きたい" checked><span>働きたい</span></label>
+          <legend data-en="CATEGORY">ご用件<em>必須</em></legend>
+          <label><input type="radio" name="kind" value="働きたい"><span>働きたい</span></label>
           <label><input type="radio" name="kind" value="案件・協業"><span>案件・協業のご相談</span></label>
           <label><input type="radio" name="kind" value="その他"><span>その他</span></label>
         </fieldset>
@@ -81,21 +81,16 @@
         </div>
         <div class="msg" id="msg" role="status" aria-live="polite"></div>
       </form>
-    </div>
-  </section>
-
-  <section id="after" class="light">
-    <div class="wrap">
-      <div class="sec-hd rv">
-        <p class="en">After</p>
+      <aside class="after rv" id="after">
         <h2>送ったあとの流れ</h2>
-      </div>
-      <ol class="flow flow-wrap rv">
-        <li><b>送信</b><span>このフォームから</span></li>
-        <li><b>ご連絡</b><span>担当者からメールか電話で</span></li>
-        <li><b>面談・ヒアリング</b><span>働き方やご依頼の内容を相談</span></li>
-        <li><b>スタート</b><span>研修や準備のあと、現場へ</span></li>
-      </ol>
+        <ol>
+          <li><b>送信</b><span>このフォームから</span></li>
+          <li><b>ご連絡</b><span>担当者からメールか電話で</span></li>
+          <li><b>面談・ヒアリング</b><span>働き方やご依頼の内容を相談</span></li>
+          <li><b>スタート</b><span>研修や準備のあと、現場へ</span></li>
+        </ol>
+        <p>メールでも受け付けています<a href="mailto:info@the-mis.co.jp">info@the-mis.co.jp</a></p>
+      </aside>
     </div>
   </section>
 
@@ -111,6 +106,6 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=2"></script>
+<script src="js/site.js?v=3"></script>
 </body>
 </html>

@@ -91,6 +91,7 @@ const show = (ok, text) => { msg.className = "msg " + (ok ? "ok" : "ng"); msg.te
 form.addEventListener("submit", async e => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(form).entries());
+  if (!f.kind) { show(false, "ご用件を選んでください。"); form.querySelector("input[name=kind]").focus(); return; }
   if (!f.name.trim()) { show(false, "お名前を入れてください。"); form.name.focus(); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.mail.trim()) && !/^[\d\-+() ]{9,}$/.test(f.tel.trim())) {
     show(false, "メールアドレスか電話番号を入れてください。"); form.mail.focus(); return;
@@ -165,7 +166,7 @@ document.querySelectorAll(".count").forEach(el => {
 // Japanese text breaks only between phrases (文節): 「平日は／仕事や学校、／週末は／携帯販売。」
 // Each phrase becomes an inline-block, so a word like 週末 or スタッフ is never cut, and the last line never has only 1-2 characters.
 (() => {
-  const SEL = "main p, main li, main td, main dd, main h2, main h3, main summary, main .note, main .fact span, .cycle span, .ladder span, .feat span, .feat b, .flow span, .flow b, .pay-ex li > span";
+  const SEL = "main p, main li, main td, main dd, main h2, main h3, main summary, main .note, main .fact span, .after span, .cycle span, .ladder span, .feat span, .feat b, .flow span, .flow b, .pay-ex li > span";
   const seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter("ja", { granularity: "word" }) : null;
   const END = /[、。・，．！？」』）〕】：]$/;          // a phrase ends after these
   const OPEN = /[「『（〔【]$/;                       // these stay with the next word

@@ -112,44 +112,6 @@ form.addEventListener("submit", async e => {
 });
 }
 
-// hero background: gold points drifting and linking up, like a network of people and signals
-(() => {
-  const cv = document.querySelector("canvas.net");
-  if (!cv || !cv.getContext) return;
-  const ctx = cv.getContext("2d");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let w, h, pts = [], on = true, raf = 0;
-  const size = () => {
-    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 1.5);
-    w = r.width; h = r.height; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.min(48, Math.round(w * h / 22000));
-    pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.6 + .6 }));
-  };
-  // about 30 frames a second is smooth enough for a slow drift and halves the work
-  let last = 0;
-  const draw = (t = 0) => {
-    if (!still && on && t - last < 32) { raf = requestAnimationFrame(draw); return; }
-    last = t;
-    ctx.clearRect(0, 0, w, h);
-    const far = Math.min(150, w / 6);
-    for (let i = 0; i < pts.length; i++) {
-      const p = pts[i];
-      if (!still) { p.x += p.vx * 2; p.y += p.vy * 2; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1; }
-      for (let j = i + 1; j < pts.length; j++) {
-        const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
-        if (d < far) { ctx.strokeStyle = `rgba(155,107,255,${(1 - d / far) * .4})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
-      }
-      ctx.fillStyle = "rgba(255,150,210,.9)"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
-    }
-    if (!still && on) raf = requestAnimationFrame(draw);
-  };
-  size(); draw();
-  addEventListener("resize", () => { cancelAnimationFrame(raf); size(); draw(); });
-  if ("IntersectionObserver" in window) new IntersectionObserver(es => {
-    on = es[0].isIntersecting; cancelAnimationFrame(raf); if (on) draw();
-  }).observe(cv);
-})();
-
 // numbers count up when they come into view
 document.querySelectorAll(".count").forEach(el => {
   const to = +el.dataset.to, run = () => {

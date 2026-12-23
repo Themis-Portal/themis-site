@@ -752,3 +752,5 @@ img { -webkit-user-drag: none; }
   .hero .btn { padding: 13px 0; flex: 1 1 0; justify-content: center; font-size: 14.5px; letter-spacing: .03em; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { .loop .lo-run { animation: none; } }
+.bigpay b { font-size: clamp(40px, 4.5vw, 78px); }
+@media (max-width: 720px) { .bigpay b { font-size: clamp(30px, 8.6vw, 38px); } .bigpay b, .bigpay small { letter-spacing: 0; } }

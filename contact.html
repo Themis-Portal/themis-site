@@ -6,7 +6,7 @@
 <title>お問い合わせ・応募｜株式会社Themis（テーミス）</title>
 <meta name="description" content="株式会社Themis（テーミス）へのお問い合わせ・応募のフォームです。働きたい方も、案件・協業をご相談の企業様も、こちらからお送りください。">
 <link rel="canonical" href="https://themis-inc.com/contact.html">
-<meta name="theme-color" content="#1a1328">
+<meta name="theme-color" content="#0c0a12">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="株式会社Themis">
 <meta property="og:locale" content="ja_JP">
@@ -22,8 +22,8 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Murecho:wght@600;700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=5">
 </head>
 <body>
 <header class="hd">
@@ -46,33 +46,39 @@
 
 <main id="top">
   <section class="phero">
+    <canvas class="net" aria-hidden="true"></canvas>
     <div class="wrap">
       <ol class="crumb"><li><a href="./">トップ</a></li><li aria-current="page">お問い合わせ・応募</li></ol>
-      <h1>お問い合わせ・応募</h1>
-      <p>応募も、案件・協業のご相談も、こちらからお送りください。質問だけでも大丈夫です。</p>
+      <div class="sec-hd rv">
+        <p class="en">Contact</p>
+        <h1>お問い合わせ・応募</h1>
+        <p>応募も、案件・協業のご相談も、こちらからお送りください。質問だけでも大丈夫です。</p>
+      </div>
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="contact-sec">
     <div class="wrap contact-duo">
       <form class="form rv" id="form" novalidate>
         <fieldset class="kinds">
-          <legend>ご用件<em>必須</em></legend>
+          <legend data-en="CATEGORY">ご用件<em>必須</em></legend>
           <label><input type="radio" name="kind" value="働きたい"><span>働きたい</span></label>
           <label><input type="radio" name="kind" value="案件・協業"><span>案件・協業のご相談</span></label>
           <label><input type="radio" name="kind" value="その他"><span>その他</span></label>
         </fieldset>
         <div class="fields">
-          <div class="field"><label for="f-name">お名前<em>必須</em></label><input id="f-name" name="name" autocomplete="name" required maxlength="60"></div>
-          <div class="field"><label for="f-company">会社名</label><input id="f-company" name="company" autocomplete="organization" maxlength="80"></div>
-          <div class="field"><label for="f-mail">メール<em>どちらか</em></label><input id="f-mail" name="mail" type="email" autocomplete="email" maxlength="120"></div>
-          <div class="field"><label for="f-tel">電話番号<em>どちらか</em></label><input id="f-tel" name="tel" type="tel" autocomplete="tel" maxlength="30"></div>
-          <div class="field"><label for="f-area">お住まい・希望エリア</label><input id="f-area" name="area" placeholder="例：さいたま市／仙台駅周辺" maxlength="60"></div>
-          <div class="field tall"><label for="f-text">内容</label><textarea id="f-text" name="text" maxlength="2000" placeholder="働ける曜日や経験、ご相談の内容など、自由にお書きください"></textarea></div>
+          <div class="field"><label for="f-name" data-en="NAME">お名前<em>必須</em></label><input id="f-name" name="name" autocomplete="name" required maxlength="60"></div>
+          <div class="field"><label for="f-company" data-en="COMPANY">会社名</label><input id="f-company" name="company" autocomplete="organization" maxlength="80"></div>
+          <div class="field"><label for="f-mail" data-en="MAIL">メールアドレス<em>メールか電話のどちらか</em></label><input id="f-mail" name="mail" type="email" autocomplete="email" maxlength="120"></div>
+          <div class="field"><label for="f-tel" data-en="TEL">電話番号</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" maxlength="30"></div>
+          <div class="field full"><label for="f-area" data-en="AREA">お住まい・ご希望のエリア</label><input id="f-area" name="area" placeholder="例：さいたま市／仙台駅周辺" maxlength="60"></div>
+          <div class="field full"><label for="f-text" data-en="MESSAGE">内容</label><textarea id="f-text" name="text" maxlength="2000" placeholder="働ける曜日や経験、ご相談の内容など、自由にお書きください"></textarea></div>
           <div class="hp" aria-hidden="true"><label>website<input name="website" tabindex="-1" autocomplete="off"></label></div>
         </div>
-        <p class="note">メールと電話番号は、どちらか1つで大丈夫です。送信後の確認画面はありません。頂いた情報は、<a href="privacy.html">プライバシーポリシー</a>にしたがって、ご連絡のためだけに使います。</p>
-        <button class="btn fill" type="submit">送信する</button>
+        <div class="send">
+          <button class="btn gold" type="submit">送信する</button>
+          <span class="note">送信後の確認画面はありません。頂いた情報は、<a href="privacy.html">プライバシーポリシー</a>にしたがって、ご連絡のためだけに使います。</span>
+        </div>
         <div class="msg" id="msg" role="status" aria-live="polite"></div>
       </form>
       <aside class="after rv" id="after">
@@ -87,6 +93,7 @@
       </aside>
     </div>
   </section>
+
 </main>
 
 <footer class="ft">
@@ -99,6 +106,6 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=5"></script>
+<script src="js/site.js?v=3"></script>
 </body>
 </html>

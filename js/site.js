@@ -2,10 +2,66 @@
 const inForm = e => e.target.closest && e.target.closest("input, textarea");
 ["copy", "cut", "contextmenu", "selectstart", "dragstart"].forEach(k => document.addEventListener(k, e => { if (!inForm(e)) e.preventDefault(); }));
 
+// phones: move the app phone into the heading so text flows around it
+(() => {
+  const ph = document.querySelector("#app .phone-wrap"), hd = document.querySelector("#app .sec-hd");
+  if (!ph || !hd) return;
+  const home = ph.parentNode;
+  const mq = matchMedia("(max-width: 900px)");
+  const place = () => mq.matches ? hd.insertBefore(ph, hd.querySelector("h2")) : home.append(ph);
+  mq.addEventListener("change", place); place();
+})();
+
 // opening ends: start the hero animations
 if (document.documentElement.classList.contains("intro-show")) {
-  setTimeout(() => document.documentElement.classList.remove("intro-on"), 1600);
-  setTimeout(() => { document.documentElement.classList.remove("intro-show"); document.querySelector(".intro")?.remove(); }, 2250);
+  setTimeout(() => document.documentElement.classList.remove("intro-on"), 1800);
+  setTimeout(() => { document.documentElement.classList.remove("intro-show"); document.querySelector(".intro")?.remove(); }, 2400);
+}
+
+// motion
+document.querySelectorAll(".sec-hd .en").forEach(el => {
+  const w = el.textContent;
+  el.setAttribute("aria-label", w);
+  el.innerHTML = [...w].map((c, i) => '<span class="c" aria-hidden="true" style="--i:' + i + '">' + (c === " " ? " " : c) + "</span>").join("");
+});
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches, hover = matchMedia("(hover: hover)").matches;
+const tilt = document.querySelector(".logo-tilt"), hero = document.querySelector(".hero");
+if (still) document.querySelectorAll(".logo-tilt svg").forEach(s => s.pauseAnimations());
+else {
+  // the mark and the word drift apart toward the mouse
+  if (hover && tilt && hero) {
+    const set = (k, v) => tilt.style.setProperty(k, v.toFixed(1) + "px");
+    hero.addEventListener("mousemove", e => {
+      const r = tilt.getBoundingClientRect(), dx = (e.clientX - r.left - r.width / 2) / innerWidth, dy = (e.clientY - r.top - r.height / 2) / innerHeight;
+      set("--mx", dx * 50); set("--my", dy * 36); set("--wx", -dx * 22); set("--wy", -dy * 14);
+    });
+    hero.addEventListener("mouseleave", () => ["--mx", "--my", "--wx", "--wy"].forEach(k => tilt.style.setProperty(k, "0px")));
+  }
+
+  const bar = document.createElement("div"); bar.className = "progress"; document.body.append(bar);
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  if (hover) {
+    const spot = document.createElement("div"); spot.className = "spot"; document.body.append(spot);
+    addEventListener("mousemove", e => { spot.style.opacity = 1; spot.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)"; });
+    document.addEventListener("mouseleave", () => spot.style.opacity = 0);
+
+    document.querySelectorAll(".card, .feat, .cycle li, .ladder li").forEach(c => {
+      c.classList.add("tilt-card");
+      c.addEventListener("mousemove", e => {
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = "perspective(700px) rotateX(" + (-y * 8).toFixed(2) + "deg) rotateY(" + (x * 10).toFixed(2) + "deg) translateY(-4px)";
+      });
+      c.addEventListener("mouseleave", () => c.style.transform = "");
+    });
+  }
 }
 
 const API = "https://script.google.com/macros/s/AKfycbzQevDDT9kEQz9kNPEQ4fDfVZ0t_ASLRhpAZE0Jm5j2QO-z5j93_i_thEJrbqaAFvh3/exec";
@@ -56,10 +112,61 @@ form.addEventListener("submit", async e => {
 });
 }
 
+// hero background: gold points drifting and linking up, like a network of people and signals
+(() => {
+  const cv = document.querySelector("canvas.net");
+  if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let w, h, pts = [], on = true, raf = 0;
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 1.5);
+    w = r.width; h = r.height; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(48, Math.round(w * h / 22000));
+    pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.6 + .6 }));
+  };
+  // about 30 frames a second is smooth enough for a slow drift and halves the work
+  let last = 0;
+  const draw = (t = 0) => {
+    if (!still && on && t - last < 32) { raf = requestAnimationFrame(draw); return; }
+    last = t;
+    ctx.clearRect(0, 0, w, h);
+    const far = Math.min(150, w / 6);
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      if (!still) { p.x += p.vx * 2; p.y += p.vy * 2; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1; }
+      for (let j = i + 1; j < pts.length; j++) {
+        const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < far) { ctx.strokeStyle = `rgba(155,107,255,${(1 - d / far) * .4})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+      }
+      ctx.fillStyle = "rgba(255,150,210,.9)"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+    }
+    if (!still && on) raf = requestAnimationFrame(draw);
+  };
+  size(); draw();
+  addEventListener("resize", () => { cancelAnimationFrame(raf); size(); draw(); });
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => {
+    on = es[0].isIntersecting; cancelAnimationFrame(raf); if (on) draw();
+  }).observe(cv);
+})();
+
+// numbers count up when they come into view
+document.querySelectorAll(".count").forEach(el => {
+  const to = +el.dataset.to, run = () => {
+    const t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * k); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  el.textContent = "0";
+  const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { run(); o.disconnect(); } });
+  o.observe(el);
+});
+
 // Japanese text breaks only between phrases (文節): 「平日は／仕事や学校、／週末は／携帯販売。」
 // Each phrase becomes an inline-block, so a word like 週末 or スタッフ is never cut, and the last line never has only 1-2 characters.
 (() => {
-  const SEL = "main p, main .rows p, main .dots li, main .steps span, main .loop li > span, main .stairs span, main .news span, main td, main dd > span, main h3, main summary, main .after span";
+  const SEL = "main p, main li, main td, main dd, main h2, main h3, main summary, main .note, main .fact span, .after span, .cycle span, .ladder span, .feat span, .feat b, .flow span, .flow b, .pay-ex li > span";
   const seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter("ja", { granularity: "word" }) : null;
   const END = /[、。・，．！？」』）〕】：]$/;          // a phrase ends after these
   const OPEN = /[「『（〔【]$/;                       // these stay with the next word

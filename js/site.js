@@ -53,7 +53,7 @@ else {
     addEventListener("mousemove", e => { spot.style.opacity = 1; spot.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)"; });
     document.addEventListener("mouseleave", () => spot.style.opacity = 0);
 
-    document.querySelectorAll(".card, .feat, .cycle li, .ladder li").forEach(c => {
+    document.querySelectorAll(".card, .feat, .ladder li").forEach(c => {
       c.classList.add("tilt-card");
       c.addEventListener("mousemove", e => {
         const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
@@ -134,7 +134,7 @@ document.querySelectorAll(".count").forEach(el => {
 // Japanese text breaks only between phrases (文節): 「平日は／仕事や学校、／週末は／携帯販売。」
 // Each phrase becomes an inline-block, so a word like 週末 or スタッフ is never cut, and the last line never has only 1-2 characters.
 (() => {
-  const SEL = "main p, main li, main td, main dd, main h2, main h3, main summary, main .note, main .fact span, .after span, .cycle span, .ladder span, .feat span, .feat b, .flow span, .flow b, .pay-ex li > span";
+  const SEL = "main p, main li, main td, main dd, main h2, main h3, main summary, main .note, main .fact span, .after span, .ladder span, .feat span, .feat b, .flow span, .flow b, .pay-ex li > span";
   const seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter("ja", { granularity: "word" }) : null;
   const END = /[、。・，．！？」』）〕】：]$/;          // a phrase ends after these
   const OPEN = /[「『（〔【]$/;                       // these stay with the next word

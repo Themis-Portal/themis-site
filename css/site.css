@@ -436,6 +436,14 @@ p, .cycle span, .feat span, .flow span, .ladder span, .checks li, .news li span 
 .btn:hover::after { left: 130%; }
 .tilt-card { transition: transform .25s ease-out, box-shadow .2s; transform-style: preserve-3d; }
 
+/* 研修の教材（動画・問題集・最新） */
+.lesson .ls-n { display: flex; align-items: baseline; gap: 6px; min-height: 64px; margin: 0; color: var(--text, #fff); text-align: left; line-height: 1; white-space: nowrap; }
+.lesson .ls-n small { font-size: 13px; font-weight: 700; padding: 5px 11px; margin-right: 6px; border-radius: 999px; background: rgba(155,107,255,.22); align-self: center; }
+.lesson .ls-n b { font: 400 60px/1 var(--en); letter-spacing: .01em; color: var(--mint); }
+.lesson .ls-n b.jp { font: 900 30px/1 var(--jp); letter-spacing: .03em; align-self: center; }
+.lesson .ls-n i { font-style: normal; font-size: 16px; font-weight: 800; }
+@media (min-width: 721px) and (max-width: 1000px) { .lesson { grid-template-columns: 1fr; } }
+
 /* career ladder */
 .sub-lead { text-align: center; color: var(--muted); margin: 10px 0 30px; font-size: 16px; }
 .ladder { list-style: none; padding: 0; margin: 0 0 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: start; }
@@ -670,21 +678,14 @@ img { -webkit-user-drag: none; }
 .line path.base { opacity: .28; }
 .kinds legend em { font-style: normal; color: var(--pink); font-size: 11px; margin-left: 6px; }
 
-/* concept: text on the left, the cycle on the right */
+/* concept: text on the left, the four steps on the right */
 .duo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 64px; align-items: center; }
 .duo .sec-hd { display: block; margin-bottom: 34px; }
 .duo .sec-hd h2 { margin-bottom: 18px; }
-.loop { position: relative; width: min(100%, 460px); aspect-ratio: 1; margin: 0 auto; }
-.loop svg { width: 100%; height: 100%; overflow: visible; fill: none; }
-.loop .lo-in { fill: rgba(12,10,18,.5); stroke: rgba(196,168,255,.28); }
-.loop .lo-ring { stroke: rgba(196,168,255,.35); stroke-width: 1.5; stroke-dasharray: 3 9; stroke-linecap: round; }
-.loop .lo-run { transform-origin: 200px 200px; animation: spin 14s linear infinite; }
-.loop .lo-run path { stroke: url(#lp); stroke-width: 4; stroke-linecap: round; }
-.loop .lo-run circle { fill: var(--pink); }
-.loop > img { position: absolute; left: 50%; top: 50%; width: 21%; transform: translate(-50%, -50%); }
-.loop > span { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; align-content: center; width: 25%; aspect-ratio: 1; border-radius: 50%; background: #1a0f33; border: 2px solid var(--vio); box-shadow: 4px 4px 0 rgba(255,95,174,.75); }
-.loop b { font: 800 18px/1.4 var(--jp); white-space: nowrap; }
-.loop .n1 { left: 50%; top: 13.75%; } .loop .n2 { left: 86.25%; top: 50%; } .loop .n3 { left: 50%; top: 86.25%; } .loop .n4 { left: 13.75%; top: 50%; }
+.steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(196,168,255,.32); }
+.steps li { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); align-items: center; gap: 20px; padding: 24px 4px; border-bottom: 1px solid rgba(196,168,255,.32); font-size: 16px; }
+.steps b { font: 900 25px/1.4 var(--jp); letter-spacing: .03em; white-space: nowrap; color: var(--vio2); }
+.steps li > span { font-size: 16px; line-height: 1.8; color: #e6def9; }
 
 /* pay on the top page */
 .bigpay { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -716,8 +717,7 @@ img { -webkit-user-drag: none; }
 
 @media (max-width: 900px) {
   .duo, .contact-duo { grid-template-columns: minmax(0, 1fr); gap: 44px; }
-  .loop { width: min(100%, 320px); }
-  .loop b { font-size: 14px; }
+  .duo { gap: 34px; }
   .g2 .card.go { padding-right: 170px; }
 }
 @media (max-width: 720px) {
@@ -741,7 +741,39 @@ img { -webkit-user-drag: none; }
   .hero .btns { gap: 12px; flex-wrap: nowrap; }
   .hero .btn { padding: 13px 0; flex: 1 1 0; justify-content: center; font-size: 14.5px; letter-spacing: .03em; white-space: nowrap; }
 }
-@media (prefers-reduced-motion: reduce) { .loop .lo-run { animation: none; } }
 .bigpay b { font-size: clamp(40px, 4.5vw, 78px); }
 @media (max-width: 720px) { .bigpay b { font-size: clamp(30px, 8.6vw, 38px); } .bigpay b, .bigpay small { letter-spacing: 0; } }
 .card > h3:first-child { margin-top: 0; }
+
+/* ===== 2026-12-28: pay for experienced staff, and the related business (Hestia) ===== */
+.bigpay .exp { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 40px; border-color: rgba(255,95,174,.6); background: linear-gradient(110deg, rgba(155,107,255,.42), rgba(255,95,174,.3)); }
+.bigpay .exp p { padding-bottom: 12px; }
+@media (max-width: 720px) {
+  .bigpay .exp { display: block; }
+  .bigpay .exp b { font-size: clamp(44px, 13vw, 56px); }
+  .bigpay .exp p { padding: 0; }
+  .steps li { grid-template-columns: 5.4em minmax(0, 1fr); gap: 12px; padding: 16px 0; }
+  .steps b { font-size: 19px; }
+  .steps li > span { font-size: 14px; line-height: 1.7; }
+}
+/* Hestia keeps its own colours: warm taupe and ink */
+.hes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 56px; padding: 52px 56px; overflow: hidden; border-radius: 22px; text-decoration: none; color: #24201b; background: linear-gradient(120deg, #c3b8a7, #d8cdbc); }
+.hes-logo { width: 190px; height: auto; margin-left: -8px; }
+.hes h3 { margin: 26px 0 12px; font: 800 clamp(22px, 2.1vw, 34px)/1.5 var(--jp); letter-spacing: .03em; }
+.hes p { margin: 0; font-size: 16px; line-height: 1.95; color: #3a332b; }
+.hes-go { display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; padding: 13px 24px; border-radius: 999px; background: #24201b; color: #f6f0e6; font: 700 15px var(--ui); letter-spacing: .04em; white-space: nowrap; }
+.hes-go::after { content: ""; width: 8px; height: 8px; border-top: 2px solid; border-right: 2px solid; transform: rotate(45deg); transition: transform .25s; }
+.hes:hover .hes-go::after { transform: translateX(5px) rotate(45deg); }
+.hes-vis { position: relative; padding: 0 0 26px 0; }
+.hes-vis img { height: auto; }
+.hes-vis .pc { width: 92%; margin-left: auto; border-radius: 10px; box-shadow: 0 18px 40px rgba(50,38,24,.32); }
+.hes-vis .sp { position: absolute; left: 0; bottom: 0; width: 21%; border: 4px solid #1b1814; border-radius: 18px; box-shadow: 0 14px 30px rgba(50,38,24,.4); }
+@media (max-width: 900px) {
+  .hes { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 26px 20px 28px; }
+  .hes-vis { order: -1; padding-bottom: 14px; }
+  .hes-logo { width: 158px; }
+  .hes h3 { margin: 16px 0 8px; font-size: 21px; }
+  .hes p { font-size: 15px; line-height: 1.85; }
+  .hes-go { margin-top: 20px; }
+  .hes-vis .sp { border-width: 3px; border-radius: 13px; }
+}

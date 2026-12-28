@@ -84,6 +84,12 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.
 }), { rootMargin: "0px 0px -8% 0px" }) : null;
 document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
 
+// Hestia: the sample screens move only while they are in view
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  const hesIo = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("play", e.isIntersecting)), { rootMargin: "80px 0px" });
+  document.querySelectorAll(".hes").forEach(el => hesIo.observe(el));
+}
+
 // form
 const form = document.getElementById("form"), msg = document.getElementById("msg");
 if (form) {

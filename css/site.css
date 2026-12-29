@@ -773,3 +773,7 @@ img { -webkit-user-drag: none; }
   .hes-go { margin-top: 20px; }
   .hes-vis .sp { border-width: 3px; border-radius: 13px; }
 }
+
+/* 2026-12-29: iPad の縦向きと、とても狭いスマホで、横にはみ出さないように */
+@media (max-width: 860px) { .bigpay .pay-l, .pay-ex .pay-l { display: none; } .bigpay .pay-s, .pay-ex .pay-s { display: inline; } }
+@media (max-width: 345px) { .g2.styles, .bigpay { grid-template-columns: 1fr; } }

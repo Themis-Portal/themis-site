@@ -109,7 +109,7 @@ form.addEventListener("submit", async e => {
     const j = await r.json();
     if (!j.ok) throw new Error(j.error);
     form.reset();
-    show(true, "送信しました。ありがとうございます。担当者から、あらためてご連絡します。");
+    show(true, "送信しました。ありがとうございます。担当者からあらためてご連絡します。");
   } catch (err) {
     show(false, (err && err.message && !/fetch|network|JSON/i.test(err.message) ? err.message : "送信できませんでした。") + " うまくいかないときは info@the-mis.co.jp までメールでお送りください。");
   } finally {
